@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nepal University Question Bank</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">📚 Nepal University Question Bank</div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Browse</a>
+      <a href="#">Upload</a>
+      <a href="login.html">Login</a>
+      <button class="dark-toggle" onclick="toggleDark()">🌙</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Nepal University <br> Question Bank</h1>
+    <p>TU · PU · Diploma — सबै Faculty का Passyear Questions एकै ठाउँमा</p>
+    <div class="search-box">
+      <input type="text" placeholder="Subject वा Faculty खोज्नुहोस्...">
+      <button>🔍 Search</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-item"><div class="stat-num">3,800+</div><div class="stat-label">Questions</div></div>
+    <div class="stat-item"><div class="stat-num">24</div><div class="stat-label">Faculties</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Universities</div></div>
+    <div class="stat-item"><div class="stat-num">8,500+</div><div class="stat-label">Students</div></div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Faculty छान्नुहोस्</h2>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterUniversity('all', this)">🎓 All</button>
+      <button class="filter-btn" onclick="filterUniversity('TU', this)">TU</button>
+      <button class="filter-btn" onclick="filterUniversity('PU', this)">PU</button>
+      <button class="filter-btn" onclick="filterUniversity('Diploma', this)">Diploma</button>
+    </div>
+
+    <h3 class="group-title">🏥 Health Sciences</h3>
+    <div class="card-grid">
+      <div class="card" data-uni="PU" onclick="window.location.href='questions.html?faculty=nursing'">
+        <div class="card-icon" style="background:#FCEBEB; color:#791F1F">🩺</div>
+        <div class="card-name">PCL Nursing</div>
+        <div class="card-count">390 questions</div>
+      </div>
+      <div class="card" data-uni="TU" onclick="window.location.href='questions.html?faculty=medicine'">
+        <div class="card-icon" style="background:#E1F5EE; color:#085041">💊</div>
+        <div class="card-name">General Medicine</div>
+        <div class="card-count">440 questions</div>
+      </div>
+      <div class="card" data-uni="PU" onclick="window.location.href='questions.html?faculty=pharmacy'">
+        <div class="card-icon" style="background:#EAF3DE; color:#27500A">💉</div>
+        <div class="card-name">Pharmacy</div>
+        <div class="card-count">275 questions</div>
+      </div>
+      <div class="card" data-uni="TU" onclick="window.location.href='questions.html?faculty=midwifery'">
+        <div class="card-icon" style="background:#FBEAF0; color:#72243E">👶</div>
+        <div class="card-name">Midwifery</div>
+        <div class="card-count">195 questions</div>
+      </div>
+      <div class="card" data-uni="PU" onclick="window.location.href='questions.html?faculty=lab'">
+        <div class="card-icon" style="background:#FAEEDA; color:#633806">🔬</div>
+        <div class="card-name">Lab Technology</div>
+        <div class="card-count">210 questions</div>
+      </div>
+      <div class="card" data-uni="TU" onclick="window.location.href='questions.html?faculty=dental'">
+        <div class="card-icon" style="background:#EEEDFE; color:#3C3489">🦷</div>
+        <div class="card-name">Dental Technology</div>
+        <div class="card-count">150 questions</div>
+      </div>
+    </div>
+
+    <h3 class="group-title">⚙️ Engineering</h3>
+    <div class="card-grid">
+      <div class="card" data-uni="TU" onclick="window.location.href='questions.html?faculty=computer'">
+        <div class="card-icon" style="background:#E6F1FB; color:#0C447C">💻</div>
+        <div class="card-name">Computer Engineering</div>
+        <div class="card-count">420 questions</div>
+      </div>
+      <div class="card" data-uni="TU" onclick="window.location.href='questions.html?faculty=electrical'">
+        <div class="card-icon" style="background:#FAEEDA; color:#633806">⚡</div>
+        <div class="card-name">Electrical Engineering</div>
+        <div class="card-count">310 questions</div>
+      </div>
+      <div class="card" data-uni="TU" onclick="window.location.href='questions.html?faculty=civil'">
+        <div class="card-icon" style="background:#E1F5EE; color:#085041">🏗️</div>
+        <div class="card-name">Civil Engineering</div>
+        <div class="card-count">365 questions</div>
+      </div>
+      <div class="card" data-uni="PU" onclick="window.location.href='questions.html?faculty=mechanical'">
+        <div class="card-icon" style="background:#FAECE7; color:#712B13">⚙️</div>
+        <div class="card-name">Mechanical Engineering</div>
+        <div class="card-count">280 questions</div>
+      </div>
+    </div>
+
+    <h3 class="group-title">📊 Management</h3>
+    <div class="card-grid">
+      <div class="card" data-uni="TU" onclick="window.location.href='questions.html?faculty=bbs'">
+        <div class="card-icon" style="background:#E6F1FB; color:#0C447C">📈</div>
+        <div class="card-name">BBS / Management</div>
+        <div class="card-count">295 questions</div>
+      </div>
+      <div class="card" data-uni="TU" onclick="window.location.href='questions.html?faculty=accountancy'">
+        <div class="card-icon" style="background:#EAF3DE; color:#27500A">🧮</div>
+        <div class="card-name">Accountancy</div>
+        <div class="card-count">240 questions</div>
+      </div>
+      <div class="card" data-uni="PU" onclick="window.location.href='questions.html?faculty=business'">
+        <div class="card-icon" style="background:#FAEEDA; color:#633806">🌐</div>
+        <div class="card-name">Business Studies</div>
+        <div class="card-count">180 questions</div>
+      </div>
+    </div>
+
+    <h3 class="group-title">🌱 Agriculture</h3>
+    <div class="card-grid">
+      <div class="card" data-uni="TU" onclick="window.location.href='questions.html?faculty=agriculture'">
+        <div class="card-icon" style="background:#EAF3DE; color:#27500A">🌾</div>
+        <div class="card-name">Agriculture</div>
+        <div class="card-count">185 questions</div>
+      </div>
+      <div class="card" data-uni="TU" onclick="window.location.href='questions.html?faculty=forestry'">
+        <div class="card-icon" style="background:#E1F5EE; color:#085041">🌳</div>
+        <div class="card-name">Forestry</div>
+        <div class="card-count">140 questions</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">📚 Nepal Question Bank</div>
+        <p class="footer-desc">TU, PU ra Diploma ka sabai passyear questions ekै ठाउँमा. Free access for all students.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Universities</h4>
+        <a href="#">Tribhuvan University (TU)</a>
+        <a href="#">Purbanchal University (PU)</a>
+        <a href="#">Diploma / CTEVT</a>
+      </div>
+      <div class="footer-col">
+        <h4>Faculties</h4>
+        <a href="#">Health Sciences</a>
+        <a href="#">Engineering</a>
+        <a href="#">Management</a>
+        <a href="#">Agriculture</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">About Us</a>
+        <a href="#">Contribute Questions</a>
+        <a href="#">Report Error</a>
+        <a href="mailto:info@nepalqbank.com">info@nepalqbank.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Nepal University Question Bank — Students ko lagi, Students bata ❤️</p>
+    </div>
+  </footer>
+
+  <script>
+    // Search
+    const searchInput = document.querySelector('.search-box input');
+    const searchBtn = document.querySelector('.search-box button');
+    const cards = document.querySelectorAll('.card');
+
+    function filterCards() {
+      const query = searchInput.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const name = card.querySelector('.card-name').textContent.toLowerCase();
+        card.style.display = (name.includes(query) || query === '') ? 'block' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterCards);
+    searchBtn.addEventListener('click', filterCards);
+    searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') filterCards(); });
+
+    // University Filter
+    function filterUniversity(uni, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      cards.forEach(card => {
+        const cardUni = card.getAttribute('data-uni');
+        card.style.display = (uni === 'all' || cardUni === uni) ? 'block' : 'none';
+      });
+    }
+
+    // Dark Mode
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      const btn = document.querySelector('.dark-toggle');
+      btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    }
+  </script>
+
+</body>
+</html>

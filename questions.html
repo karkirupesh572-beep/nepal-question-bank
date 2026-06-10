@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questions</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .questions-header {
+      background-color: #0B2C6E;
+      padding: 28px 32px;
+      color: white;
+    }
+    .back-btn {
+      color: #93b4e8;
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .back-btn:hover { color: white; }
+    .questions-header h1 { font-size: 24px; }
+    .questions-header p { color: #b8cfee; font-size: 14px; margin-top: 6px; }
+<div class="header-actions">
+  <button class="pdf-btn" onclick="downloadPDF()">⬇️ PDF Download</button>
+</div>
+    .q-section {
+      max-width: 800px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .year-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #0B2C6E;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 24px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #dde3f0;
+    }
+    .question-item {
+      background: white;
+      border: 1px solid #dde3f0;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .q-num {
+      background: #0B2C6E;
+      color: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .q-text {
+      font-size: 14px;
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+    .q-marks {
+      margin-left: auto;
+      font-size: 11px;
+      color: #C8102E;
+      font-weight: bold;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .header-actions {
+  margin-top: 16px;
+}
+
+.pdf-btn {
+  background-color: #C8102E;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pdf-btn:hover {
+  background-color: #a00d25;
+}
+
+@media print {
+  .navbar, .back-btn, .header-actions, .footer { display: none; }
+  .questions-header { background-color: #0B2C6E !important; -webkit-print-color-adjust: exact; }
+  .q-num { background-color: #0B2C6E !important; -webkit-print-color-adjust: exact; }
+  body { background: white; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">📚 Nepal University Question Bank</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="#">Browse</a>
+      <a href="#">Upload</a>
+      <a href="#">Login</a>
+    </div>
+  </nav>
+
+  <!-- QUESTIONS HEADER -->
+  <div class="questions-header">
+    <a href="index.html" class="back-btn">← Back to Faculties</a>
+    <h1 id="page-title">PCL Nursing</h1>
+    <p id="page-sub">Purbanchal University · 390 Questions · 2018–2024</p>
+  </div>
+
+  <!-- QUESTIONS LIST -->
+  <div class="q-section">
+
+    <div class="year-title">📅 2024 — First Year</div>
+
+    <div class="question-item">
+      <div class="q-num">1</div>
+      <div class="q-text">Define nursing process. Explain the steps of nursing process in detail.</div>
+      <div class="q-marks">10 marks</div>
+    </div>
+    <div class="question-item">
+      <div class="q-num">2</div>
+      <div class="q-text">What is infection control? Describe the methods of sterilization and disinfection.</div>
+      <div class="q-marks">10 marks</div>
+    </div>
+    <div class="question-item">
+      <div class="q-num">3</div>
+      <div class="q-text">Explain vital signs and their normal ranges. How do you measure blood pressure?</div>
+      <div class="q-marks">7 marks</div>
+    </div>
+    <div class="question-item">
+      <div class="q-num">4</div>
+      <div class="q-text">Write short notes on: (a) Bed making (b) Personal hygiene (c) Body mechanics</div>
+      <div class="q-marks">5 marks</div>
+    </div>
+
+    <div class="year-title">📅 2023 — First Year</div>
+
+    <div class="question-item">
+      <div class="q-num">1</div>
+      <div class="q-text">Describe the concept of health and disease. Explain the levels of prevention.</div>
+      <div class="q-marks">10 marks</div>
+    </div>
+    <div class="question-item">
+      <div class="q-num">2</div>
+      <div class="q-text">What is therapeutic communication? Explain its techniques with examples.</div>
+      <div class="q-marks">10 marks</div>
+    </div>
+    <div class="question-item">
+      <div class="q-num">3</div>
+      <div class="q-text">Define medication administration. Write the principles of safe drug administration.</div>
+      <div class="q-marks">7 marks</div>
+    </div>
+
+    <div class="year-title">📅 2022 — First Year</div>
+
+    <div class="question-item">
+      <div class="q-num">1</div>
+      <div class="q-text">Explain Maslow's hierarchy of needs and its application in nursing care.</div>
+      <div class="q-marks">10 marks</div>
+    </div>
+    <div class="question-item">
+      <div class="q-num">2</div>
+      <div class="q-text">What is documentation in nursing? Describe the importance and types of nursing records.</div>
+      <div class="q-marks">10 marks</div>
+    </div>
+    <div class="question-item">
+      <div class="q-num">3</div>
+      <div class="q-text">Write short notes on: (a) ROM exercises (b) Pressure ulcer prevention (c) Oxygen therapy</div>
+      <div class="q-marks">5 marks</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>© 2025 Nepal University Question Bank — Students ko lagi, Students bata ❤️</p>
+    </div>
+  </footer>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const faculty = params.get('faculty');
+
+  const titles = {
+    nursing:    ['PCL Nursing',             'Purbanchal University · 390 Questions · 2018–2024'],
+    medicine:   ['General Medicine',         'TU · 440 Questions · 2018–2024'],
+    pharmacy:   ['Pharmacy',                 'PU · 275 Questions · 2019–2024'],
+    midwifery:  ['Midwifery',                'TU · 195 Questions · 2020–2024'],
+    lab:        ['Lab Technology',           'PU · 210 Questions · 2019–2024'],
+    dental:     ['Dental Technology',        'TU · 150 Questions · 2021–2024'],
+    computer:   ['Computer Engineering',     'TU · 420 Questions · 2018–2024'],
+    electrical: ['Electrical Engineering',   'TU · 310 Questions · 2018–2024'],
+    civil:      ['Civil Engineering',        'TU · 365 Questions · 2018–2024'],
+    mechanical: ['Mechanical Engineering',   'PU · 280 Questions · 2019–2024'],
+    bbs:        ['BBS / Management',         'TU · 295 Questions · 2018–2024'],
+    accountancy:['Accountancy',              'TU · 240 Questions · 2018–2024'],
+    business:   ['Business Studies',         'PU · 180 Questions · 2020–2024'],
+    agriculture:['Agriculture',              'TU · 185 Questions · 2019–2024'],
+    forestry:   ['Forestry',                 'TU · 140 Questions · 2021–2024'],
+  };
+
+  if (faculty && titles[faculty]) {
+    document.getElementById('page-title').textContent = titles[faculty][0];
+    document.getElementById('page-sub').textContent = titles[faculty][1];
+    document.title = titles[faculty][0] + ' — Nepal Question Bank';
+  }
+</script>
+</body>
+</html>
