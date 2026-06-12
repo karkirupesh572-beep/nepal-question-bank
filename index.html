@@ -10,20 +10,21 @@
 
   <nav class="navbar">
     <div class="logo">📚 Nepal University Question Bank</div>
-    <div class="nav-links">
-      <a href="#">Home</a>
-      <a href="#">Browse</a>
-      <a href="#">Upload</a>
-      <a href="login.html">Login</a>
-      <button class="dark-toggle" onclick="toggleDark()">🌙</button>
+    <button class="hamburger-btn" id="menu-btn">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="#faculties">Browse</a>
+      <a href="upload.html">Upload</a>
+      <a href="login.html" id="auth-link">Login</a>
+      <button class="dark-toggle" id="dark-btn">🌙</button>
     </div>
   </nav>
 
   <div class="hero">
     <h1>Nepal University <br> Question Bank</h1>
-    <p>TU · PU · Diploma — सबै Faculty का Passyear Questions एकै ठाउँमा</p>
+    <p>TU · PU · Diploma — Sabai Faculty ka Passyear Questions ekai thau ma</p>
     <div class="search-box">
-      <input type="text" placeholder="Subject वा Faculty खोज्नुहोस्...">
+      <input type="text" placeholder="Subject wa Faculty khojnus...">
       <button>🔍 Search</button>
     </div>
   </div>
@@ -35,8 +36,8 @@
     <div class="stat-item"><div class="stat-num">8,500+</div><div class="stat-label">Students</div></div>
   </div>
 
-  <div class="section">
-    <h2 class="section-title">Faculty छान्नुहोस्</h2>
+  <div class="section" id="faculties">
+    <h2 class="section-title">Faculty Channus</h2>
 
     <div class="filter-bar">
       <button class="filter-btn active" onclick="filterUniversity('all', this)">🎓 All</button>
@@ -141,7 +142,7 @@
     <div class="footer-grid">
       <div class="footer-col">
         <div class="footer-logo">📚 Nepal Question Bank</div>
-        <p class="footer-desc">TU, PU ra Diploma ka sabai passyear questions ekै ठाउँमा. Free access for all students.</p>
+        <p class="footer-desc">TU, PU ra Diploma ka sabai passyear questions ekai thau ma. Free access for all students.</p>
       </div>
       <div class="footer-col">
         <h4>Universities</h4>
@@ -169,7 +170,10 @@
     </div>
   </footer>
 
-  <script>
+  <script type="module">
+    import { auth } from "./database.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
     // Search
     const searchInput = document.querySelector('.search-box input');
     const searchBtn = document.querySelector('.search-box button');
@@ -188,21 +192,47 @@
     searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') filterCards(); });
 
     // University Filter
-    function filterUniversity(uni, btn) {
+    window.filterUniversity = (uni, btn) => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       cards.forEach(card => {
         const cardUni = card.getAttribute('data-uni');
         card.style.display = (uni === 'all' || cardUni === uni) ? 'block' : 'none';
       });
+    };
+
+    // Dark Mode Preference
+    const isDark = localStorage.getItem('dark-mode') === 'enabled';
+    if (isDark) {
+      document.body.classList.add('dark');
+      document.getElementById('dark-btn').textContent = '☀️';
     }
 
-    // Dark Mode
-    function toggleDark() {
-      document.body.classList.toggle('dark');
-      const btn = document.querySelector('.dark-toggle');
-      btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
-    }
+    window.toggleDark = () => {
+      const isDarkNow = document.body.classList.toggle('dark');
+      localStorage.setItem('dark-mode', isDarkNow ? 'enabled' : 'disabled');
+      document.getElementById('dark-btn').textContent = isDarkNow ? '☀️' : '🌙';
+    };
+    document.getElementById('dark-btn').addEventListener('click', window.toggleDark);
+
+    // Hamburger Menu
+    const menuBtn = document.getElementById('menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Auth State Check for Navbar
+    onAuthStateChanged(auth, (user) => {
+      const authLink = document.getElementById('auth-link');
+      if (user) {
+        authLink.textContent = "Dashboard";
+        authLink.href = "login.html";
+      } else {
+        authLink.textContent = "Login";
+        authLink.href = "login.html";
+      }
+    });
   </script>
 
 </body>

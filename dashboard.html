@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Nepal Question Bank</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dashboard-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .dashboard-header {
+      background: white;
+      border: 1px solid #dde3f0;
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    
+    body.dark .dashboard-header {
+      background: #1a2540;
+      border-color: #2a3a60;
+    }
+    
+    .profile-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 4px solid #0B2C6E;
+      object-fit: cover;
+    }
+    
+    .profile-details {
+      flex: 1;
+    }
+    
+    .profile-name {
+      font-size: 24px;
+      font-weight: bold;
+      color: #0B2C6E;
+      margin-bottom: 6px;
+    }
+    
+    body.dark .profile-name {
+      color: #93b4e8;
+    }
+    
+    .profile-email {
+      font-size: 14px;
+      color: #5a6a8a;
+      margin-bottom: 12px;
+    }
+    
+    body.dark .profile-email {
+      color: #7a9acc;
+    }
+    
+    .dashboard-btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    
+    .btn-primary {
+      background: #0B2C6E;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    
+    .btn-primary:hover {
+      background: #091f50;
+    }
+    
+    .btn-danger {
+      background: white;
+      color: #C8102E;
+      border: 2px solid #C8102E;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    
+    .btn-danger:hover {
+      background: #C8102E;
+      color: white;
+    }
+    
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+    
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+    
+    .box {
+      background: white;
+      border: 1px solid #dde3f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      margin-bottom: 24px;
+    }
+    
+    body.dark .box {
+      background: #1a2540;
+      border-color: #2a3a60;
+    }
+    
+    .box-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #0B2C6E;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #dde3f0;
+      padding-bottom: 8px;
+    }
+    
+    body.dark .box-title {
+      color: #93b4e8;
+      border-color: #2a3a60;
+    }
+    
+    .stat-card {
+      background: #f4f7fc;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    
+    body.dark .stat-card {
+      background: #1e3a8a33;
+    }
+    
+    .stat-val {
+      font-size: 32px;
+      font-weight: bold;
+      color: #C8102E;
+      margin-bottom: 4px;
+    }
+    
+    .stat-title {
+      font-size: 12px;
+      color: #5a6a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    body.dark .stat-title {
+      color: #7a9acc;
+    }
+    
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .history-item {
+      padding: 14px;
+      border: 1px solid #dde3f0;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafbfc;
+    }
+    
+    body.dark .history-item {
+      background: #151d33;
+      border-color: #2a3a60;
+    }
+    
+    .history-info {
+      flex: 1;
+    }
+    
+    .history-subject {
+      font-size: 14px;
+      font-weight: bold;
+      color: #1a1a2e;
+    }
+    
+    body.dark .history-subject {
+      color: #e0eaff;
+    }
+    
+    .history-meta {
+      font-size: 12px;
+      color: #5a6a8a;
+      margin-top: 4px;
+    }
+    
+    body.dark .history-meta {
+      color: #7a9acc;
+    }
+    
+    .badge {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-weight: bold;
+      background: #eaf3de;
+      color: #27500A;
+    }
+    
+    .badge-local {
+      background: #faeeda;
+      color: #633806;
+    }
+    
+    .seed-section {
+      background: #ffeaea;
+      border: 1px solid #ffcccc;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+    
+    body.dark .seed-section {
+      background: #3a1a20;
+      border-color: #5c262a;
+    }
+    
+    .seed-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #C8102E;
+      margin-bottom: 6px;
+    }
+    
+    .seed-desc {
+      font-size: 12px;
+      color: #633806;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    
+    body.dark .seed-desc {
+      color: #cbb2b4;
+    }
+    
+    .seed-btn {
+      background: #C8102E;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .seed-btn:hover {
+      background: #a00d25;
+    }
+    
+    .seed-status {
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">📚 Nepal University Question Bank</div>
+    <button class="hamburger-btn" id="menu-btn">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#faculties">Browse</a>
+      <a href="upload.html">Upload</a>
+      <a href="login.html" id="auth-link" class="active">Dashboard</a>
+      <button class="dark-toggle" id="dark-btn">🌙</button>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD CONTAINER -->
+  <div class="dashboard-container">
+    
+    <!-- Profile Card -->
+    <div class="dashboard-header">
+      <img src="https://ui-avatars.com/api/?name=User&background=0B2C6E&color=fff" alt="Profile Avatar" class="profile-avatar" id="avatar-img">
+      <div class="profile-details">
+        <div class="profile-name" id="display-name">Loading...</div>
+        <div class="profile-email" id="email-address">Loading...</div>
+        <div class="dashboard-btn-group">
+          <button class="btn-primary" onclick="window.location.href='upload.html'">➕ Upload Question</button>
+          <button class="btn-danger" id="logout-btn">🚪 Logout</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Main content grid -->
+    <div class="grid-2">
+      
+      <!-- Upload History -->
+      <div class="box">
+        <div class="box-title">📜 Tapaile Upload Gareka Questions</div>
+        <div class="history-list" id="history-container">
+          <p style="text-align: center; color: #5a6a8a; padding: 20px;">Questions checking...</p>
+        </div>
+      </div>
+      
+      <!-- Stats & Utilities -->
+      <div>
+        <div class="box">
+          <div class="box-title">📊 Stats</div>
+          <div class="stat-card">
+            <div class="stat-val" id="stats-uploads">0</div>
+            <div class="stat-title">Uploads</div>
+          </div>
+        </div>
+        
+        <!-- Dev Utilities / Seeding -->
+        <div class="box">
+          <div class="box-title">🛠️ System Setup</div>
+          <div class="seed-section">
+            <div class="seed-title">Firebase Database Seeding</div>
+            <p class="seed-desc">Initial run ma Firebase Firestore khali hunchha. Hamro dynamic local question bank (60+ questions) database ma seed garna yo click garnus.</p>
+            <button class="seed-btn" id="seed-btn">🌱 Seed Database</button>
+            <div class="seed-status" id="seed-status"></div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+    
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>© 2025 Nepal University Question Bank — Students ko lagi, Students bata ❤️</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { auth, seedDatabase } from "./database.js";
+    import { signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    // Dark Mode preference
+    const isDark = localStorage.getItem('dark-mode') === 'enabled';
+    if (isDark) {
+      document.body.classList.add('dark');
+      document.getElementById('dark-btn').textContent = '☀️';
+    }
+
+    window.toggleDark = () => {
+      const isDarkNow = document.body.classList.toggle('dark');
+      localStorage.setItem('dark-mode', isDarkNow ? 'enabled' : 'disabled');
+      document.getElementById('dark-btn').textContent = isDarkNow ? '☀️' : '🌙';
+    };
+    document.getElementById('dark-btn').addEventListener('click', window.toggleDark);
+
+    // Hamburger Menu
+    const menuBtn = document.getElementById('menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Auth State checks
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // Set Profile details
+        document.getElementById('display-name').textContent = user.displayName || 'Student';
+        document.getElementById('email-address').textContent = user.email;
+        document.getElementById('avatar-img').src = user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.displayName || 'S') + '&background=0B2C6E&color=fff';
+        
+        loadUserUploads(user.email);
+      } else {
+        // Redirect to login if not authenticated
+        window.location.href = 'login.html';
+      }
+    });
+
+    // Logout
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await signOut(auth);
+      window.location.href = 'login.html';
+    });
+
+    // Seed Database Click
+    document.getElementById('seed-btn').addEventListener('click', async () => {
+      const statusEl = document.getElementById('seed-status');
+      statusEl.textContent = '🔄 Seeding questions...';
+      statusEl.style.color = '#0B2C6E';
+      try {
+        const result = await seedDatabase();
+        if (result.count > 0) {
+          statusEl.textContent = `✅ Success! Seeded ${result.count} questions.`;
+          statusEl.style.color = '#0a7a3e';
+        } else {
+          statusEl.textContent = 'ℹ️ Database already has data. Seeding skipped.';
+          statusEl.style.color = '#633806';
+        }
+      } catch (err) {
+        statusEl.textContent = '⚠️ Error seeding database: ' + err.message;
+        statusEl.style.color = '#C8102E';
+      }
+    });
+
+    // Load user's uploads
+    function loadUserUploads(email) {
+      const container = document.getElementById('history-container');
+      const uploadsCountEl = document.getElementById('stats-uploads');
+      
+      const localUploads = JSON.parse(localStorage.getItem("uploaded_questions") || "[]");
+      // Filter uploads or show all local storage uploads
+      if (localUploads.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: #5a6a8a; padding: 20px;">Tapaile halera local browser storage ma save bhayeka questions chainan. Naya upload garnus!</p>';
+        uploadsCountEl.textContent = '0';
+        return;
+      }
+      
+      uploadsCountEl.textContent = localUploads.length;
+      
+      const facultyNames = {
+        nursing: 'PCL Nursing',
+        medicine: 'General Medicine',
+        pharmacy: 'Pharmacy',
+        midwifery: 'Midwifery',
+        lab: 'Lab Technology',
+        dental: 'Dental Technology',
+        computer: 'Computer Engineering',
+        electrical: 'Electrical Engineering',
+        civil: 'Civil Engineering',
+        mechanical: 'Mechanical Engineering',
+        bbs: 'BBS / Management',
+        accountancy: 'Accountancy',
+        business: 'Business Studies',
+        agriculture: 'Agriculture',
+        forestry: 'Forestry'
+      };
+      
+      let html = '';
+      localUploads.forEach(q => {
+        const facName = facultyNames[q.faculty] || q.faculty;
+        html += `
+          <div class="history-item">
+            <div class="history-info">
+              <div class="history-subject">${facName} — ${q.year}</div>
+              <div class="history-meta">Q. ${q.qNum}: "${q.text.substring(0, 50)}..."</div>
+            </div>
+            <div class="badge badge-local">${q.marks}</div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

@@ -21,9 +21,6 @@
     .back-btn:hover { color: white; }
     .questions-header h1 { font-size: 24px; }
     .questions-header p { color: #b8cfee; font-size: 14px; margin-top: 6px; }
-<div class="header-actions">
-  <button class="pdf-btn" onclick="downloadPDF()">⬇️ PDF Download</button>
-</div>
     .q-section {
       max-width: 800px;
       margin: 32px auto;
@@ -107,83 +104,29 @@
   <!-- NAVBAR -->
   <nav class="navbar">
     <div class="logo">📚 Nepal University Question Bank</div>
-    <div class="nav-links">
+    <button class="hamburger-btn" id="menu-btn">☰</button>
+    <div class="nav-links" id="nav-links">
       <a href="index.html">Home</a>
-      <a href="#">Browse</a>
-      <a href="#">Upload</a>
-      <a href="#">Login</a>
+      <a href="index.html#faculties">Browse</a>
+      <a href="upload.html">Upload</a>
+      <a href="login.html" id="auth-link">Login</a>
+      <button class="dark-toggle" id="dark-btn">🌙</button>
     </div>
   </nav>
 
   <!-- QUESTIONS HEADER -->
   <div class="questions-header">
     <a href="index.html" class="back-btn">← Back to Faculties</a>
-    <h1 id="page-title">PCL Nursing</h1>
-    <p id="page-sub">Purbanchal University · 390 Questions · 2018–2024</p>
+    <h1 id="page-title">Loading...</h1>
+    <p id="page-sub">Please wait...</p>
+    <div class="header-actions">
+      <button class="pdf-btn" onclick="downloadPDF()">⬇️ PDF Download</button>
+    </div>
   </div>
 
   <!-- QUESTIONS LIST -->
-  <div class="q-section">
-
-    <div class="year-title">📅 2024 — First Year</div>
-
-    <div class="question-item">
-      <div class="q-num">1</div>
-      <div class="q-text">Define nursing process. Explain the steps of nursing process in detail.</div>
-      <div class="q-marks">10 marks</div>
-    </div>
-    <div class="question-item">
-      <div class="q-num">2</div>
-      <div class="q-text">What is infection control? Describe the methods of sterilization and disinfection.</div>
-      <div class="q-marks">10 marks</div>
-    </div>
-    <div class="question-item">
-      <div class="q-num">3</div>
-      <div class="q-text">Explain vital signs and their normal ranges. How do you measure blood pressure?</div>
-      <div class="q-marks">7 marks</div>
-    </div>
-    <div class="question-item">
-      <div class="q-num">4</div>
-      <div class="q-text">Write short notes on: (a) Bed making (b) Personal hygiene (c) Body mechanics</div>
-      <div class="q-marks">5 marks</div>
-    </div>
-
-    <div class="year-title">📅 2023 — First Year</div>
-
-    <div class="question-item">
-      <div class="q-num">1</div>
-      <div class="q-text">Describe the concept of health and disease. Explain the levels of prevention.</div>
-      <div class="q-marks">10 marks</div>
-    </div>
-    <div class="question-item">
-      <div class="q-num">2</div>
-      <div class="q-text">What is therapeutic communication? Explain its techniques with examples.</div>
-      <div class="q-marks">10 marks</div>
-    </div>
-    <div class="question-item">
-      <div class="q-num">3</div>
-      <div class="q-text">Define medication administration. Write the principles of safe drug administration.</div>
-      <div class="q-marks">7 marks</div>
-    </div>
-
-    <div class="year-title">📅 2022 — First Year</div>
-
-    <div class="question-item">
-      <div class="q-num">1</div>
-      <div class="q-text">Explain Maslow's hierarchy of needs and its application in nursing care.</div>
-      <div class="q-marks">10 marks</div>
-    </div>
-    <div class="question-item">
-      <div class="q-num">2</div>
-      <div class="q-text">What is documentation in nursing? Describe the importance and types of nursing records.</div>
-      <div class="q-marks">10 marks</div>
-    </div>
-    <div class="question-item">
-      <div class="q-num">3</div>
-      <div class="q-text">Write short notes on: (a) ROM exercises (b) Pressure ulcer prevention (c) Oxygen therapy</div>
-      <div class="q-marks">5 marks</div>
-    </div>
-
+  <div class="q-section" id="questions-container">
+    <p style="text-align:center; color:#5a6a8a; padding: 20px;">Questions loading...</p>
   </div>
 
   <!-- FOOTER -->
@@ -192,33 +135,123 @@
       <p>© 2025 Nepal University Question Bank — Students ko lagi, Students bata ❤️</p>
     </div>
   </footer>
-<script>
-  const params = new URLSearchParams(window.location.search);
-  const faculty = params.get('faculty');
 
-  const titles = {
-    nursing:    ['PCL Nursing',             'Purbanchal University · 390 Questions · 2018–2024'],
-    medicine:   ['General Medicine',         'TU · 440 Questions · 2018–2024'],
-    pharmacy:   ['Pharmacy',                 'PU · 275 Questions · 2019–2024'],
-    midwifery:  ['Midwifery',                'TU · 195 Questions · 2020–2024'],
-    lab:        ['Lab Technology',           'PU · 210 Questions · 2019–2024'],
-    dental:     ['Dental Technology',        'TU · 150 Questions · 2021–2024'],
-    computer:   ['Computer Engineering',     'TU · 420 Questions · 2018–2024'],
-    electrical: ['Electrical Engineering',   'TU · 310 Questions · 2018–2024'],
-    civil:      ['Civil Engineering',        'TU · 365 Questions · 2018–2024'],
-    mechanical: ['Mechanical Engineering',   'PU · 280 Questions · 2019–2024'],
-    bbs:        ['BBS / Management',         'TU · 295 Questions · 2018–2024'],
-    accountancy:['Accountancy',              'TU · 240 Questions · 2018–2024'],
-    business:   ['Business Studies',         'PU · 180 Questions · 2020–2024'],
-    agriculture:['Agriculture',              'TU · 185 Questions · 2019–2024'],
-    forestry:   ['Forestry',                 'TU · 140 Questions · 2021–2024'],
-  };
+  <script type="module">
+    import { getQuestions, auth } from "./database.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-  if (faculty && titles[faculty]) {
-    document.getElementById('page-title').textContent = titles[faculty][0];
-    document.getElementById('page-sub').textContent = titles[faculty][1];
-    document.title = titles[faculty][0] + ' — Nepal Question Bank';
-  }
-</script>
+    // Check dark mode preference on load
+    const isDark = localStorage.getItem('dark-mode') === 'enabled';
+    if (isDark) {
+      document.body.classList.add('dark');
+      document.getElementById('dark-btn').textContent = '☀️';
+    }
+
+    // Dark Mode Toggle
+    window.toggleDark = () => {
+      const isDarkNow = document.body.classList.toggle('dark');
+      localStorage.setItem('dark-mode', isDarkNow ? 'enabled' : 'disabled');
+      document.getElementById('dark-btn').textContent = isDarkNow ? '☀️' : '🌙';
+    };
+    document.getElementById('dark-btn').addEventListener('click', window.toggleDark);
+
+    // Hamburger Menu
+    const menuBtn = document.getElementById('menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Auth State listener to update Login/Dashboard button
+    onAuthStateChanged(auth, (user) => {
+      const authLink = document.getElementById('auth-link');
+      if (user) {
+        authLink.textContent = "Dashboard";
+        authLink.href = "login.html";
+      } else {
+        authLink.textContent = "Login";
+        authLink.href = "login.html";
+      }
+    });
+
+    // PDF download function using window.print()
+    window.downloadPDF = () => {
+      window.print();
+    };
+
+    // Get Faculty from Query Param
+    const params = new URLSearchParams(window.location.search);
+    const faculty = params.get('faculty') || 'nursing';
+
+    const titles = {
+      nursing:    ['PCL Nursing',             'Purbanchal University · 390 Questions · 2018–2024'],
+      medicine:   ['General Medicine',         'TU · 440 Questions · 2018–2024'],
+      pharmacy:   ['Pharmacy',                 'PU · 275 Questions · 2019–2024'],
+      midwifery:  ['Midwifery',                'TU · 195 Questions · 2020–2024'],
+      lab:        ['Lab Technology',           'PU · 210 Questions · 2019–2024'],
+      dental:     ['Dental Technology',        'TU · 150 Questions · 2021–2024'],
+      computer:   ['Computer Engineering',     'TU · 420 Questions · 2018–2024'],
+      electrical: ['Electrical Engineering',   'TU · 310 Questions · 2018–2024'],
+      civil:      ['Civil Engineering',        'TU · 365 Questions · 2018–2024'],
+      mechanical: ['Mechanical Engineering',   'PU · 280 Questions · 2019–2024'],
+      bbs:        ['BBS / Management',         'TU · 295 Questions · 2018–2024'],
+      accountancy:['Accountancy',              'TU · 240 Questions · 2018–2024'],
+      business:   ['Business Studies',         'PU · 180 Questions · 2020–2024'],
+      agriculture:['Agriculture',              'TU · 185 Questions · 2019–2024'],
+      forestry:   ['Forestry',                 'TU · 140 Questions · 2021–2024'],
+    };
+
+    if (titles[faculty]) {
+      document.getElementById('page-title').textContent = titles[faculty][0];
+      document.getElementById('page-sub').textContent = titles[faculty][1];
+      document.title = titles[faculty][0] + ' — Nepal Question Bank';
+    }
+
+    // Fetch & Render Questions
+    async function loadQuestions() {
+      const container = document.getElementById('questions-container');
+      try {
+        const questionsList = await getQuestions(faculty);
+        if (questionsList.length === 0) {
+          container.innerHTML = `<p style="text-align:center; color:#5a6a8a; padding: 20px;">No questions found for this faculty yet. Be the first to upload one!</p>`;
+          return;
+        }
+
+        // Group by year
+        const grouped = {};
+        questionsList.forEach(q => {
+          if (!grouped[q.year]) {
+            grouped[q.year] = [];
+          }
+          grouped[q.year].push(q);
+        });
+
+        // Sort years descending
+        const sortedYears = Object.keys(grouped).sort((a, b) => b - a);
+
+        let html = '';
+        sortedYears.forEach(year => {
+          html += `<div class="year-title">📅 ${year} — Questions</div>`;
+          // Sort questions by number within the year
+          const yearQuestions = grouped[year].sort((a, b) => a.qNum - b.qNum);
+          yearQuestions.forEach(q => {
+            html += `
+              <div class="question-item">
+                <div class="q-num">${q.qNum}</div>
+                <div class="q-text">${q.text}</div>
+                <div class="q-marks">${q.marks}</div>
+              </div>
+            `;
+          });
+        });
+        container.innerHTML = html;
+      } catch (error) {
+        console.error("Error rendering questions:", error);
+        container.innerHTML = `<p style="text-align:center; color:#C8102E; padding: 20px;">Error loading questions. Please try again later.</p>`;
+      }
+    }
+
+    loadQuestions();
+  </script>
 </body>
 </html>

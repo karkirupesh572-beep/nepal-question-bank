@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Question — Nepal Question Bank</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .upload-container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .upload-box {
+      background: white;
+      border: 1px solid #dde3f0;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    
+    body.dark .upload-box {
+      background: #1a2540;
+      border-color: #2a3a60;
+    }
+    
+    .upload-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #0B2C6E;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    
+    body.dark .upload-title {
+      color: #93b4e8;
+    }
+    
+    .upload-sub {
+      font-size: 13px;
+      color: #5a6a8a;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    
+    body.dark .upload-sub {
+      color: #7a9acc;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #0B2C6E;
+      margin-bottom: 6px;
+    }
+    
+    body.dark .form-label {
+      color: #93b4e8;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #dde3f0;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s;
+      box-sizing: border-box;
+      background: white;
+      color: #1a1a2e;
+    }
+    
+    body.dark .form-input {
+      background: #151d33;
+      border-color: #2a3a60;
+      color: #e0eaff;
+    }
+    
+    .form-input:focus {
+      border-color: #0B2C6E;
+    }
+    
+    body.dark .form-input:focus {
+      border-color: #93b4e8;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    
+    @media (max-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: #0B2C6E;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 10px;
+    }
+    
+    .submit-btn:hover {
+      background: #091f50;
+    }
+    
+    .success-box, .error-box {
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: none;
+      text-align: left;
+    }
+    
+    .success-box {
+      background: #eafff3;
+      color: #0a7a3e;
+      border: 1px solid #b7f5d0;
+    }
+    
+    .error-box {
+      background: #ffeaea;
+      color: #C8102E;
+      border: 1px solid #ffcccc;
+    }
+    
+    .auth-alert {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    
+    .auth-alert-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #C8102E;
+      margin-bottom: 10px;
+    }
+    
+    .auth-alert-btn {
+      background: #0B2C6E;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 14px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .auth-alert-btn:hover {
+      background: #091f50;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">📚 Nepal University Question Bank</div>
+    <button class="hamburger-btn" id="menu-btn">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#faculties">Browse</a>
+      <a href="upload.html" class="active">Upload</a>
+      <a href="login.html" id="auth-link">Login</a>
+      <button class="dark-toggle" id="dark-btn">🌙</button>
+    </div>
+  </nav>
+
+  <!-- UPLOAD FORM CONTAINER -->
+  <div class="upload-container">
+    <div class="upload-box">
+      
+      <!-- LOGGED OUT ALERT -->
+      <div id="logged-out-view" class="auth-alert" style="display: none;">
+        <div class="auth-alert-title">🔒 Login Required</div>
+        <p style="color: #5a6a8a;">Tapaile Question upload garna pahila log in gareko hunu parchha.</p>
+        <a href="login.html" class="auth-alert-btn">🔐 Login Garnus</a>
+      </div>
+      
+      <!-- LOGGED IN FORM -->
+      <div id="logged-in-view">
+        <div class="upload-title">Question Upload Form</div>
+        <div class="upload-sub">University Passyear Question database ma contribute garnus.</div>
+        
+        <div class="success-box" id="success-box">✅ Question successfully upload bhayo!</div>
+        <div class="error-box" id="error-box">⚠️ Sabai details milayera halnus!</div>
+        
+        <form id="upload-form" onsubmit="event.preventDefault();">
+          
+          <div class="form-group">
+            <label class="form-label">Faculty Channus</label>
+            <select class="form-input" id="faculty-select" required>
+              <option value="" disabled selected>Select Faculty...</option>
+              <!-- Health Sciences -->
+              <option value="nursing">🏥 PCL Nursing</option>
+              <option value="medicine">🏥 General Medicine</option>
+              <option value="pharmacy">🏥 Pharmacy</option>
+              <option value="midwifery">🏥 Midwifery</option>
+              <option value="lab">🏥 Lab Technology</option>
+              <option value="dental">🏥 Dental Technology</option>
+              <!-- Engineering -->
+              <option value="computer">⚙️ Computer Engineering</option>
+              <option value="electrical">⚙️ Electrical Engineering</option>
+              <option value="civil">⚙️ Civil Engineering</option>
+              <option value="mechanical">⚙️ Mechanical Engineering</option>
+              <!-- Management -->
+              <option value="bbs">📊 BBS / Management</option>
+              <option value="accountancy">📊 Accountancy</option>
+              <option value="business">📊 Business Studies</option>
+              <!-- Agriculture -->
+              <option value="agriculture">🌱 Agriculture</option>
+              <option value="forestry">🌱 Forestry</option>
+            </select>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Sal (Year)</label>
+              <select class="form-input" id="year-select" required>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Prashna Number (Question No.)</label>
+              <input type="number" class="form-input" id="q-num-input" min="1" placeholder="Ex: 1" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Anka (Marks)</label>
+              <input type="number" class="form-input" id="marks-input" min="1" placeholder="Ex: 10" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Prakar (Type)</label>
+              <select class="form-input" id="type-select">
+                <option value="first">First Year</option>
+                <option value="second">Second Year</option>
+                <option value="third">Third Year</option>
+                <option value="fourth">Fourth Year</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Prashna ko Text (Question Text)</label>
+            <textarea class="form-input" id="text-input" rows="4" placeholder="Type or paste the full question text here..." required style="resize: vertical; font-family: inherit;"></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn" id="submit-btn">🚀 Question Upload Garnus</button>
+        </form>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>© 2025 Nepal University Question Bank — Students ko lagi, Students bata ❤️</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { auth, addQuestion } from "./database.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    // Dark Mode load
+    const isDark = localStorage.getItem('dark-mode') === 'enabled';
+    if (isDark) {
+      document.body.classList.add('dark');
+      document.getElementById('dark-btn').textContent = '☀️';
+    }
+
+    window.toggleDark = () => {
+      const isDarkNow = document.body.classList.toggle('dark');
+      localStorage.setItem('dark-mode', isDarkNow ? 'enabled' : 'disabled');
+      document.getElementById('dark-btn').textContent = isDarkNow ? '☀️' : '🌙';
+    };
+    document.getElementById('dark-btn').addEventListener('click', window.toggleDark);
+
+    // Hamburger Menu
+    const menuBtn = document.getElementById('menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Auth State Checker
+    onAuthStateChanged(auth, (user) => {
+      const authLink = document.getElementById('auth-link');
+      if (user) {
+        authLink.textContent = "Dashboard";
+        authLink.href = "login.html";
+        document.getElementById('logged-out-view').style.display = 'none';
+        document.getElementById('logged-in-view').style.display = 'block';
+      } else {
+        authLink.textContent = "Login";
+        authLink.href = "login.html";
+        document.getElementById('logged-in-view').style.display = 'none';
+        document.getElementById('logged-out-view').style.display = 'block';
+      }
+    });
+
+    // Handle Form Submission
+    const form = document.getElementById('upload-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const successBox = document.getElementById('success-box');
+      const errorBox = document.getElementById('error-box');
+      const submitBtn = document.getElementById('submit-btn');
+      
+      successBox.style.display = 'none';
+      errorBox.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Uploading...';
+      
+      const questionData = {
+        faculty: document.getElementById('faculty-select').value,
+        year: parseInt(document.getElementById('year-select').value),
+        qNum: parseInt(document.getElementById('q-num-input').value),
+        marks: document.getElementById('marks-input').value + ' marks',
+        text: document.getElementById('text-input').value.trim()
+      };
+      
+      try {
+        await addQuestion(questionData);
+        successBox.style.display = 'block';
+        // Reset form except faculty & year selection
+        document.getElementById('q-num-input').value = '';
+        document.getElementById('text-input').value = '';
+        document.getElementById('marks-input').value = '';
+        
+        // Scroll to top of box
+        document.querySelector('.upload-box').scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        errorBox.textContent = '⚠️ Error uploading question: ' + err.message;
+        errorBox.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '🚀 Question Upload Garnus';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -303,10 +303,65 @@ body.dark .card-name { color: #e0eaff; }
 body.dark .card-count { color: #7a9acc; }
 body.dark .footer { background-color: #060e1e; }
 
+/* Hamburger Button */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  outline: none;
+  padding: 4px 8px;
+}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
   .footer-grid { grid-template-columns: 1fr 1fr; }
-  .navbar { flex-direction: column; gap: 12px; text-align: center; }
+  
+  .hamburger-btn {
+    display: block;
+  }
+  
+  .navbar {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 14px 20px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #0B2C6E;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding: 20px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 100;
+  }
+  
+  body.dark .nav-links {
+    background-color: #060e1e;
+  }
+  
+  .nav-links.active {
+    display: flex;
+  }
+  
+  .nav-links a {
+    margin: 12px 0;
+    font-size: 16px;
+    margin-left: 0;
+  }
+  
+  .dark-toggle {
+    margin: 12px 0 0 0;
+  }
+  
   .hero h1 { font-size: 26px; }
   .stats { gap: 24px; }
 }
