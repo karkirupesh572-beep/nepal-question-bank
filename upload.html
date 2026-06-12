@@ -6,927 +6,420 @@
   <title>Upload Questions — Nepal Question Bank</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* ── PAGE LAYOUT ── */
-    .upload-page {
-      max-width: 760px;
-      margin: 32px auto;
-      padding: 0 20px 60px;
-    }
-
-    .page-title {
-      font-size: 22px;
-      font-weight: bold;
-      color: #0B2C6E;
-      margin-bottom: 4px;
-    }
-    .page-sub {
-      font-size: 13px;
-      color: #5a6a8a;
-      margin-bottom: 28px;
-    }
-
-    /* ── TABS ── */
-    .tab-bar {
-      display: flex;
-      gap: 0;
-      border-bottom: 2px solid #dde3f0;
-      margin-bottom: 28px;
-    }
-    .tab-btn {
-      padding: 10px 22px;
-      font-size: 14px;
-      background: none;
-      border: none;
-      border-bottom: 3px solid transparent;
-      cursor: pointer;
-      color: #5a6a8a;
-      margin-bottom: -2px;
-      transition: all 0.2s;
-      font-weight: 500;
-    }
-    .tab-btn.active {
-      color: #0B2C6E;
-      border-bottom-color: #0B2C6E;
-    }
+    /* ── PAGE LAYOUT & UI ── */
+    .upload-page { max-width: 760px; margin: 32px auto; padding: 0 20px 60px; font-family: sans-serif; }
+    .page-title { font-size: 22px; font-weight: bold; color: #0B2C6E; margin-bottom: 4px; }
+    .page-sub { font-size: 13px; color: #5a6a8a; margin-bottom: 28px; }
+    
+    .tab-bar { display: flex; border-bottom: 2px solid #dde3f0; margin-bottom: 28px; }
+    .tab-btn { padding: 10px 22px; font-size: 14px; background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; color: #5a6a8a; margin-bottom: -2px; font-weight: 500; }
+    .tab-btn.active { color: #0B2C6E; border-bottom-color: #0B2C6E; }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
-    /* ── FOLDER BREADCRUMB ── */
-    .breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: #5a6a8a;
-      background: #f4f7ff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    .breadcrumb span { color: #0B2C6E; font-weight: 600; }
-    .breadcrumb .sep { color: #aab; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 13px; color: #334155; margin-bottom: 6px; font-weight: 500; }
+    .form-control { width: 100%; padding: 10px; font-size: 14px; border: 1px solid #cbd5e1; border-radius: 6px; background-color: #fff; }
+    
+    /* ── DROPZONE ── */
+    .dropzone { border: 2px dashed #cbd5e1; padding: 30px; text-align: center; border-radius: 8px; background: #f8fafc; cursor: pointer; margin-bottom: 20px; transition: all 0.2s; }
+    .dropzone:hover, .dropzone.dragover { border-color: #0B2C6E; background: #f0f4ff; }
+    .dropzone p { margin: 0; font-size: 14px; color: #64748b; }
+    
+    /* ── BUTTONS & PROGRESS ── */
+    .btn-submit { background: #0B2C6E; color: white; border: none; padding: 12px 24px; font-size: 14px; border-radius: 6px; cursor: pointer; font-weight: 500; width: 100%; }
+    .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+    
+    .progress-box { display: none; margin-top: 15px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+    .progress-bar { width: 0%; height: 8px; background: #10b981; transition: width 0.2s; }
+    .status-msg { margin-top: 8px; font-size: 13px; font-weight: 500; text-align: center; }
 
-    /* ── FORM CARD ── */
-    .form-card {
-      background: white;
-      border: 1px solid #dde3f0;
-      border-radius: 12px;
-      padding: 28px 24px;
-    }
+    /* ── BROWSER / FOLDER STYLE ── */
+    .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; margin-top: 20px; }
+    .folder-item { border: 1px solid #e2e8f0; padding: 16px; border-radius: 8px; text-align: center; cursor: pointer; background: #fff; transition: transform 0.1s; }
+    .folder-item:hover { transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+    .folder-icon { font-size: 40px; margin-bottom: 8px; color: #e2a124; }
+    .folder-name { font-size: 13px; font-weight: 500; color: #334155; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-    /* ── SELECT ROW ── */
-    .select-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 540px) {
-      .select-row { grid-template-columns: 1fr; }
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .field-group label {
-      font-size: 12px;
-      font-weight: bold;
-      color: #0B2C6E;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .field-group select,
-    .field-group input[type="text"] {
-      padding: 10px 12px;
-      border: 2px solid #dde3f0;
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
-      background: white;
-      transition: border 0.2s;
-      color: #1a1a2e;
-    }
-    .field-group select:focus,
-    .field-group input[type="text"]:focus {
-      border-color: #0B2C6E;
-    }
-    .field-group select:disabled {
-      background: #f4f7ff;
-      color: #aab;
-      cursor: not-allowed;
-    }
-
-    /* ── FILE DROP ZONE ── */
-    .drop-zone {
-      border: 2px dashed #b0c4e8;
-      border-radius: 10px;
-      padding: 36px 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      background: #f8faff;
-      margin-top: 16px;
-    }
-    .drop-zone:hover, .drop-zone.drag-over {
-      border-color: #0B2C6E;
-      background: #eef3ff;
-    }
-    .drop-icon { font-size: 40px; margin-bottom: 8px; }
-    .drop-label {
-      font-size: 14px;
-      color: #0B2C6E;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .drop-hint { font-size: 12px; color: #7a9acc; }
-    .drop-zone input[type="file"] {
-      display: none;
-    }
-
-    /* ── SELECTED FILE PREVIEW ── */
-    .file-preview {
-      display: none;
-      align-items: center;
-      gap: 12px;
-      background: #eef3ff;
-      border: 1px solid #b0c4e8;
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-top: 12px;
-    }
-    .file-preview.show { display: flex; }
-    .file-icon { font-size: 28px; }
-    .file-info { flex: 1; min-width: 0; }
-    .file-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: #0B2C6E;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .file-size { font-size: 11px; color: #5a6a8a; }
-    .file-remove {
-      background: none;
-      border: none;
-      color: #C8102E;
-      cursor: pointer;
-      font-size: 18px;
-      padding: 0 4px;
-    }
-
-    /* ── PROGRESS ── */
-    .progress-wrap {
-      display: none;
-      margin-top: 16px;
-    }
-    .progress-wrap.show { display: block; }
-    .progress-bar-outer {
-      background: #dde3f0;
-      border-radius: 20px;
-      height: 8px;
-      overflow: hidden;
-    }
-    .progress-bar-inner {
-      height: 100%;
-      background: linear-gradient(90deg, #0B2C6E, #1e5fb5);
-      border-radius: 20px;
-      width: 0%;
-      transition: width 0.3s;
-    }
-    .progress-label {
-      font-size: 12px;
-      color: #5a6a8a;
-      margin-top: 6px;
-      text-align: center;
-    }
-
-    /* ── UPLOAD BUTTON ── */
-    .upload-btn {
-      width: 100%;
-      padding: 14px;
-      background: #0B2C6E;
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-      margin-top: 20px;
-    }
-    .upload-btn:hover { background: #091f50; }
-    .upload-btn:disabled {
-      background: #8a9ac0;
-      cursor: not-allowed;
-    }
-
-    /* ── MESSAGES ── */
-    .msg {
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 13px;
-      margin-top: 16px;
-      display: none;
-    }
-    .msg.success {
-      background: #eafff3;
-      color: #0a7a3e;
-      border: 1px solid #a3dfbf;
-      display: block;
-    }
-    .msg.error {
-      background: #ffeaea;
-      color: #C8102E;
-      border: 1px solid #f5b0b0;
-      display: block;
-    }
-
-    /* ── FOLDER BROWSER ── */
-    .folder-browser {
-      background: white;
-      border: 1px solid #dde3f0;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .browser-toolbar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: #f4f7ff;
-      border-bottom: 1px solid #dde3f0;
-      flex-wrap: wrap;
-    }
-    .browser-toolbar select {
-      padding: 6px 10px;
-      border: 1px solid #dde3f0;
-      border-radius: 6px;
-      font-size: 13px;
-      background: white;
-      outline: none;
-    }
-    .browser-path {
-      font-size: 12px;
-      color: #5a6a8a;
-      background: white;
-      border: 1px solid #dde3f0;
-      border-radius: 6px;
-      padding: 6px 12px;
-      flex: 1;
-      min-width: 120px;
-    }
-
-    .folder-list {
-      min-height: 200px;
-    }
-    .folder-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 20px;
-      border-bottom: 1px solid #f0f3fa;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .folder-item:hover { background: #f8faff; }
-    .folder-item:last-child { border-bottom: none; }
-    .folder-item-icon { font-size: 20px; flex-shrink: 0; }
-    .folder-item-name {
-      font-size: 13px;
-      font-weight: 500;
-      color: #1a1a2e;
-      flex: 1;
-    }
-    .folder-item-meta { font-size: 11px; color: #7a9acc; }
-    .folder-item.file-item .folder-item-name { color: #0B2C6E; }
-    .folder-item.file-item:hover { background: #eef3ff; }
-
-    .empty-state {
-      text-align: center;
-      padding: 48px 20px;
-      color: #7a9acc;
-    }
-    .empty-state-icon { font-size: 40px; margin-bottom: 10px; }
-    .empty-state-text { font-size: 13px; }
-
-    .back-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-bottom: 1px solid #dde3f0;
-      background: #fafbff;
-    }
-    .back-btn-sm {
-      background: none;
-      border: 1px solid #dde3f0;
-      border-radius: 6px;
-      padding: 4px 12px;
-      font-size: 12px;
-      cursor: pointer;
-      color: #0B2C6E;
-      transition: all 0.15s;
-    }
-    .back-btn-sm:hover { background: #eef3ff; }
-
-    /* ── AUTH GATE ── */
-    .auth-gate {
-      text-align: center;
-      padding: 48px 20px;
-      background: white;
-      border: 1px solid #dde3f0;
-      border-radius: 12px;
-    }
-    .auth-gate-icon { font-size: 48px; margin-bottom: 12px; }
-    .auth-gate h3 { color: #0B2C6E; font-size: 18px; margin-bottom: 8px; }
-    .auth-gate p { color: #5a6a8a; font-size: 13px; margin-bottom: 20px; }
-    .auth-gate-btn {
-      display: inline-block;
-      background: #0B2C6E;
-      color: white;
-      padding: 10px 28px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
+    .file-list-box { margin-top: 20px; background: white; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .file-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .file-row:last-child { border-bottom: none; }
+    .btn-download { background: #10b981; color: white; text-decoration: none; padding: 6px 12px; font-size: 12px; border-radius: 4px; }
+    
+    .back-btn { background: #64748b; color: white; border: none; padding: 6px 12px; font-size: 12px; border-radius: 4px; cursor: pointer; margin-bottom: 15px; }
+    .breadcrumb { font-size: 13px; color: #64748b; margin-bottom: 15px; }
   </style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="navbar">
-    <div class="logo">📚 Nepal University Question Bank</div>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="browse.html">Browse</a>
-      <a href="upload.html" style="color:white;font-weight:bold;">Upload</a>
-      <a href="login.html" id="nav-login-link">Login</a>
-      <button class="dark-toggle" onclick="toggleDark()">🌙</button>
-    </div>
-  </nav>
-
-  <!-- MAIN -->
   <div class="upload-page">
+    <div class="page-title">University Question Bank</div>
+    <div class="page-sub">त्रिभुवन र पूर्वाञ्चल विश्वविद्यालयको सेमेस्टर-वाइज फाइल ब्राउजर र क्लाउड अपलोड प्रणाली</div>
 
-    <!-- Auth gate shown when not logged in -->
-    <div id="auth-gate" class="auth-gate" style="display:none">
-      <div class="auth-gate-icon">🔐</div>
-      <h3>Login garera Upload garnus</h3>
-      <p>Questions upload garna tapailai free account chahincha.<br>Ek palta login garda 90 din samma active ranchha.</p>
-      <a href="login.html" class="auth-gate-btn">🔑 Login / Register</a>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('upload-tab')">फाइल अपलोड गर्नुहोस्</button>
+      <button class="tab-btn" onclick="switchTab('browse-tab')">अपलोड गरिएका फाइलहरू</button>
     </div>
 
-    <!-- Upload content shown when logged in -->
-    <div id="upload-content" style="display:none">
-      <div class="page-title">📁 Upload Questions / Notes</div>
-      <div class="page-sub">University → Faculty → Semester → Subject folder ma file halnus</div>
+    <div id="upload-tab" class="tab-content active">
+      <form id="uploadForm">
+        <div class="form-group">
+          <label>विश्वविद्यालय (University)</label>
+          <select id="uploadUni" class="form-control" required>
+            <option value="">-- University छान्नुहोस् --</option>
+            <option value="TU">Tribhuvan University (TU)</option>
+            <option value="PU">Purbanchal University (PU)</option>
+          </select>
+        </div>
 
-      <!-- TABS -->
-      <div class="tab-bar">
-        <button class="tab-btn active" onclick="switchTab('file-tab', this)">📎 File Upload (PDF/DOC)</button>
-        <button class="tab-btn" onclick="switchTab('browse-tab', this)">🗂 Uploaded Files Hernus</button>
+        <div class="form-group">
+          <label>फ्याकल्टी (Faculty)</label>
+          <select id="uploadFaculty" class="form-control" required disabled>
+            <option value="">-- पहिले विश्वविद्यालय छान्नुहोस् --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>सेमेस्टर (Semester)</label>
+          <select id="uploadSemester" class="form-control" required disabled>
+            <option value="">-- पहिले फ्याकल्टी छान्नुहोस् --</option>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>विषय (Subject)</label>
+          <select id="uploadSubject" class="form-control" required disabled>
+            <option value="">-- पहिले सेमेस्टर छान्नुहोस् --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>फाइलको शीर्षक (वैकल्पिक)</label>
+          <input type="text" id="fileTitle" class="form-control" placeholder="उदा: 2081 Math Board Question">
+        </div>
+
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+          <p id="dropzoneText">यहाँ क्लिक गरेर वा PDF / Image फाइल Drag & Drop गर्नुहोस्</p>
+          <input type="file" id="fileInput" style="display:none" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx">
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">फाइल अपलोड गर्नुहोस्</button>
+      </form>
+
+      <div class="progress-box" id="progressBox">
+        <div class="progress-bar" id="progressBar"></div>
       </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
 
-      <!-- ── FILE UPLOAD TAB ── -->
-      <div id="file-tab" class="tab-content active">
-
-        <!-- Breadcrumb preview -->
-        <div class="breadcrumb" id="breadcrumb">
-          📂 <span id="bc-uni">University</span>
-          <span class="sep">›</span>
-          <span id="bc-faculty">Faculty</span>
-          <span class="sep">›</span>
-          <span id="bc-sem">Semester</span>
-          <span class="sep">›</span>
-          <span id="bc-subject">Subject</span>
+    <div id="browse-tab" class="tab-content">
+      <button class="back-btn" id="backBtn" style="display:none" onclick="goBack()">⬅️ पछाडि जानुहोस्</button>
+      <div class="breadcrumb" id="breadcrumbPath">कागजातहरू ›</div>
+      
+      <div id="browserContent">
         </div>
-
-        <div class="form-card">
-          <!-- Row 1: University + Faculty -->
-          <div class="select-row">
-            <div class="field-group">
-              <label>🏛 University</label>
-              <select id="sel-uni" onchange="onUniChange()">
-                <option value="">— University छान्नुहोस् —</option>
-                <option value="TU">Tribhuvan University (TU)</option>
-                <option value="PU">Purbanchal University (PU)</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label>📚 Faculty / Program</label>
-              <select id="sel-faculty" onchange="onFacultyChange()" disabled>
-                <option value="">— Faculty छान्नुहोस् —</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Row 2: Semester + Subject -->
-          <div class="select-row">
-            <div class="field-group">
-              <label>📅 Semester</label>
-              <select id="sel-sem" onchange="onSemChange()" disabled>
-                <option value="">— Semester छान्नुहोस् —</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label>📖 Subject</label>
-              <select id="sel-subject" disabled>
-                <option value="">— Subject छान्नुहोस् —</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Title (optional) -->
-          <div class="field-group" style="margin-bottom:0">
-            <label>✏️ File Title (optional)</label>
-            <input type="text" id="file-title" placeholder="jastai: 2080 Board Exam Question Paper">
-          </div>
-
-          <!-- Drop zone -->
-          <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()"
-            ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
-            <div class="drop-icon">📄</div>
-            <div class="drop-label">File yahaa drag & drop garnus</div>
-            <div class="drop-hint">Ya click garnus — PDF, DOC, DOCX, JPG, PNG (max 10 MB)</div>
-            <input type="file" id="file-input" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="onFileSelect(event)">
-          </div>
-
-          <!-- File preview -->
-          <div class="file-preview" id="file-preview">
-            <div class="file-icon" id="preview-icon">📄</div>
-            <div class="file-info">
-              <div class="file-name" id="preview-name">—</div>
-              <div class="file-size" id="preview-size">—</div>
-            </div>
-            <button class="file-remove" onclick="removeFile()">✕</button>
-          </div>
-
-          <!-- Progress -->
-          <div class="progress-wrap" id="progress-wrap">
-            <div class="progress-bar-outer">
-              <div class="progress-bar-inner" id="progress-bar"></div>
-            </div>
-            <div class="progress-label" id="progress-label">Uploading...</div>
-          </div>
-
-          <!-- Status -->
-          <div class="msg" id="upload-msg"></div>
-
-          <!-- Upload button -->
-          <button class="upload-btn" id="upload-btn" onclick="doUpload()">
-            ⬆️ Upload Garnus
-          </button>
-        </div>
-      </div><!-- /file-tab -->
-
-      <!-- ── BROWSE TAB ── -->
-      <div id="browse-tab" class="tab-content">
-        <div class="folder-browser">
-          <!-- Toolbar -->
-          <div class="browser-toolbar">
-            <select id="br-uni" onchange="browseUni()" style="font-weight:600">
-              <option value="">— University छान्नुहोस् —</option>
-              <option value="TU">TU</option>
-              <option value="PU">PU</option>
-            </select>
-            <select id="br-faculty" onchange="browseFaculty()" disabled>
-              <option value="">— Faculty —</option>
-            </select>
-            <select id="br-sem" onchange="browseSem()" disabled>
-              <option value="">— Semester —</option>
-            </select>
-            <div class="browser-path" id="br-path">📂 Root</div>
-          </div>
-
-          <!-- File list -->
-          <div class="folder-list" id="folder-list">
-            <div class="empty-state">
-              <div class="empty-state-icon">🏛</div>
-              <div class="empty-state-text">University select garnus brows garna</div>
-            </div>
-          </div>
-        </div>
-      </div><!-- /browse-tab -->
-
-    </div><!-- /upload-content -->
+    </div>
   </div>
 
-  <!-- subjects data -->
-  <script src="subjects-data.js"></script>
-
-  <!-- FIREBASE -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getStorage, ref, uploadBytesResumable, getDownloadURL, listAll } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
-    import { getFirestore, collection, addDoc, getDocs, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { db, auth } from "./database.js";
+    import { collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { universityData } from "./subjects-data.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAkHto55PJnkWZVV5hZIqu0pFho6XzNi_Y",
-      authDomain: "nepalquestionbank.firebaseapp.com",
-      projectId: "nepalquestionbank",
-      storageBucket: "nepalquestionbank.firebasestorage.app",
-      messagingSenderId: "132267605114",
-      appId: "1:132267605114:web:7b74cb5663269b0acd0fc3"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const storage = getStorage(app);
-    const db = getFirestore(app);
+    // Configuration
+    const CLOUDINARY_URL = "https://api.cloudinary.com/v1_1/ddudgfalp/auto/upload";
+    const UPLOAD_PRESET = "oaagdb5k";
 
     let currentUser = null;
     let selectedFile = null;
 
-    // Auth state
-    onAuthStateChanged(auth, user => {
-      currentUser = user;
+    // Browser State Management
+    let currentLevel = "uni"; // uni -> faculty -> semester -> subject -> files
+    let selections = { uni: "", faculty: "", semester: "", subject: "" };
+
+    // Auth Validation
+    onAuthStateChanged(auth, (user) => {
       if (user) {
-        document.getElementById('auth-gate').style.display = 'none';
-        document.getElementById('upload-content').style.display = 'block';
-        document.getElementById('nav-login-link').textContent = user.displayName || 'Account';
-        document.getElementById('nav-login-link').href = 'login.html';
+        currentUser = user;
       } else {
-        document.getElementById('auth-gate').style.display = 'block';
-        document.getElementById('upload-content').style.display = 'none';
+        alert("कृपया फाइल अपलोड गर्न पहिले लगइन गर्नुहोस्।");
+        window.location.href = "login.html";
       }
     });
 
-    // ── UPLOAD LOGIC ────────────────────────
-    window.doUpload = async () => {
-      const uni = document.getElementById('sel-uni').value;
-      const faculty = document.getElementById('sel-faculty').value;
-      const sem = document.getElementById('sel-sem').value;
-      const subject = document.getElementById('sel-subject').value;
-      const title = document.getElementById('file-title').value.trim();
-      const msgEl = document.getElementById('upload-msg');
+    // Dropdown Cascading Logic (Form)
+    const upUni = document.getElementById("uploadUni");
+    const upFaculty = document.getElementById("uploadFaculty");
+    const upSemester = document.getElementById("uploadSemester");
+    const upSubject = document.getElementById("uploadSubject");
 
-      msgEl.className = 'msg';
-      msgEl.style.display = 'none';
+    upUni.addEventListener("change", () => {
+      const uni = upUni.value;
+      upFaculty.innerHTML = '<option value="">-- Faculty छान्नुहोस् --</option>';
+      upSemester.disabled = true;
+      upSubject.disabled = true;
 
-      if (!uni || !faculty || !sem || !subject) {
-        showMsg('error', '⚠️ University, Faculty, Semester ra Subject sabai select garnus!');
-        return;
-      }
-      if (!selectedFile) {
-        showMsg('error', '⚠️ File select garnus pahile!');
-        return;
-      }
-      if (!currentUser) {
-        showMsg('error', '⚠️ Login garnus pahile!');
-        return;
-      }
-
-      const maxSize = 10 * 1024 * 1024; // 10 MB
-      if (selectedFile.size > maxSize) {
-        showMsg('error', '⚠️ File size 10 MB bhandaa bढi bhayo!');
-        return;
-      }
-
-      // Storage path: files/TU/Computer Engineering/Semester 1/Math/filename.pdf
-      const timestamp = Date.now();
-      const safeFileName = selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-      const storagePath = `files/${uni}/${faculty}/Semester ${sem}/${subject}/${timestamp}_${safeFileName}`;
-
-      const storageRef = ref(storage, storagePath);
-      const uploadTask = uploadBytesResumable(storageRef, selectedFile);
-
-      document.getElementById('upload-btn').disabled = true;
-      document.getElementById('progress-wrap').classList.add('show');
-
-      uploadTask.on('state_changed',
-        (snapshot) => {
-          const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-          document.getElementById('progress-bar').style.width = pct + '%';
-          document.getElementById('progress-label').textContent = `Uploading... ${pct}%`;
-        },
-        (error) => {
-          document.getElementById('upload-btn').disabled = false;
-          showMsg('error', '❌ Upload failed: ' + error.message);
-        },
-        async () => {
-          const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-          // Save metadata to Firestore
-          await addDoc(collection(db, 'uploads'), {
-            uni, faculty, semester: parseInt(sem), subject,
-            title: title || selectedFile.name,
-            fileName: selectedFile.name,
-            fileSize: selectedFile.size,
-            fileType: selectedFile.type,
-            storagePath,
-            downloadURL,
-            uploadedBy: currentUser.uid,
-            uploaderName: currentUser.displayName || 'Anonymous',
-            uploaderEmail: currentUser.email,
-            createdAt: new Date()
-          });
-          document.getElementById('upload-btn').disabled = false;
-          document.getElementById('progress-label').textContent = 'Upload complete! ✅';
-          showMsg('success', `✅ "${title || selectedFile.name}" successfully upload bhayo! ${uni} → ${faculty} → Semester ${sem} → ${subject} folder ma save bhayo.`);
-          removeFile();
-        }
-      );
-    };
-
-    // ── BROWSE LOGIC ────────────────────────
-    window._browseState = { uni: '', faculty: '', sem: '' };
-
-    window.browseUni = () => {
-      const uni = document.getElementById('br-uni').value;
-      window._browseState = { uni, faculty: '', sem: '' };
-      const facSel = document.getElementById('br-faculty');
-      const semSel = document.getElementById('br-sem');
-      facSel.innerHTML = '<option value="">— Faculty —</option>';
-      semSel.innerHTML = '<option value="">— Semester —</option>';
-      semSel.disabled = true;
-
-      if (uni && SUBJECTS_DATA[uni]) {
-        Object.keys(SUBJECTS_DATA[uni]).forEach(f => {
-          facSel.innerHTML += `<option value="${f}">${f}</option>`;
+      if(uni && universityData[uni]) {
+        upFaculty.disabled = false;
+        Object.keys(universityData[uni]).forEach(fac => {
+          const opt = document.createElement("option");
+          opt.value = fac;
+          opt.textContent = fac;
+          upFaculty.appendChild(opt);
         });
-        facSel.disabled = false;
       } else {
-        facSel.disabled = true;
+        upFaculty.disabled = true;
       }
-      renderFolderList();
-    };
+    });
 
-    window.browseFaculty = () => {
-      const uni = document.getElementById('br-uni').value;
-      const faculty = document.getElementById('br-faculty').value;
-      window._browseState.faculty = faculty;
-      window._browseState.sem = '';
-      const semSel = document.getElementById('br-sem');
-      semSel.innerHTML = '<option value="">— Semester —</option>';
+    upFaculty.addEventListener("change", () => {
+      if(upFaculty.value) {
+        upSemester.disabled = false;
+        upSemester.value = "";
+        upSubject.innerHTML = '<option value="">-- पहिले सेमेस्टर छान्नुहोस् --</option>';
+        upSubject.disabled = true;
+      }
+    });
 
-      if (faculty && SUBJECTS_DATA[uni]?.[faculty]) {
-        const sems = Object.keys(SUBJECTS_DATA[uni][faculty]);
-        sems.forEach(s => {
-          semSel.innerHTML += `<option value="${s}">Semester ${s}</option>`;
+    upSemester.addEventListener("change", () => {
+      const uni = upUni.value;
+      const fac = upFaculty.value;
+      const sem = upSemester.value;
+      upSubject.innerHTML = '<option value="">-- Subject छान्नुहोस् --</option>';
+
+      if(sem && universityData[uni]?.[fac]?.[`semester_${sem}`]) {
+        upSubject.disabled = false;
+        universityData[uni][fac][`semester_${sem}`].forEach(sub => {
+          const opt = document.createElement("option");
+          opt.value = sub;
+          opt.textContent = sub;
+          upSubject.appendChild(opt);
         });
-        semSel.disabled = false;
       } else {
-        semSel.disabled = true;
+        upSubject.disabled = true;
       }
-      renderFolderList();
-    };
+    });
 
-    window.browseSem = () => {
-      window._browseState.sem = document.getElementById('br-sem').value;
-      renderFolderList();
-    };
+    // File Selection Handles
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+    const dropzoneText = document.getElementById("dropzoneText");
 
-    async function renderFolderList() {
-      const list = document.getElementById('folder-list');
-      const pathEl = document.getElementById('br-path');
-      const { uni, faculty, sem } = window._browseState;
+    fileInput.addEventListener("change", (e) => {
+      if(e.target.files.length > 0) handleFile(e.target.files[0]);
+    });
 
-      // Update path display
-      let pathParts = ['📂 Root'];
-      if (uni) pathParts.push(uni);
-      if (faculty) pathParts.push(faculty);
-      if (sem) pathParts.push(`Semester ${sem}`);
-      pathEl.textContent = pathParts.join(' › ');
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if(e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+    });
 
-      // If no semester selected, show subjects as folder icons
-      if (sem && uni && faculty) {
-        // Show subjects as folders, then load files from Firestore
-        const subjects = SUBJECTS_DATA[uni][faculty][parseInt(sem)] || [];
-        let html = '';
-        for (const subj of subjects) {
-          html += `<div class="folder-item" onclick="browseSubject('${escapeQ(subj)}')">
-            <div class="folder-item-icon">📁</div>
-            <div class="folder-item-name">${subj}</div>
-            <div class="folder-item-meta">→</div>
-          </div>`;
-        }
-        list.innerHTML = html || emptyState('Subjects felauna» semester select garnus');
-      } else if (faculty && !sem) {
-        // Show semester folders
-        const sems = Object.keys(SUBJECTS_DATA[uni]?.[faculty] || {});
-        list.innerHTML = sems.map(s =>
-          `<div class="folder-item" onclick="document.getElementById('br-sem').value='${s}';window._browseState.sem='${s}';renderFolderList()">
-            <div class="folder-item-icon">📅</div>
-            <div class="folder-item-name">Semester ${s}</div>
-            <div class="folder-item-meta">${(SUBJECTS_DATA[uni][faculty][s]||[]).length} subjects</div>
-          </div>`).join('') || emptyState('');
-      } else if (uni && !faculty) {
-        // Show faculty folders
-        const facs = Object.keys(SUBJECTS_DATA[uni] || {});
-        list.innerHTML = facs.map(f =>
-          `<div class="folder-item" onclick="document.getElementById('br-faculty').value='${escapeQ(f)}';window._browseState.faculty='${escapeQ(f)}';browseFaculty()">
-            <div class="folder-item-icon">🏫</div>
-            <div class="folder-item-name">${f}</div>
-            <div class="folder-item-meta">8 semesters</div>
-          </div>`).join('') || emptyState('');
-      } else {
-        list.innerHTML = emptyState('University select garnus brows garna');
+    function handleFile(file) {
+      if (file.size > 15 * 1024 * 1024) {
+        alert("फाइलको साइज १५ MB भन्दा कम हुनुपर्छ।");
+        return;
       }
-
-      window.renderFolderList = renderFolderList;
+      selectedFile = file;
+      dropzoneText.innerHTML = `✅ छनोट गरिएको फाइल: <strong>${file.name}</strong> (${(file.size/(1024*1024)).toFixed(2)} MB)`;
     }
 
-    window.browseSubject = async (subject) => {
-      const { uni, faculty, sem } = window._browseState;
-      const list = document.getElementById('folder-list');
-      const pathEl = document.getElementById('br-path');
-      pathEl.textContent = `📂 Root › ${uni} › ${faculty} › Semester ${sem} › ${subject}`;
+    // FORM SUBMISSION TO CLOUDINARY & FIRESTORE
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if(!selectedFile) { alert("कृपया अपलोड गर्न पहिले फाइल छान्नुहोस्।"); return; }
+      if(!currentUser) { alert("तपाईंको सत्र समाप्त भयो, फेरि लगइन गर्नुहोस्।"); return; }
 
-      list.innerHTML = `<div class="empty-state"><div class="empty-state-icon">⏳</div><div>Loading...</div></div>`;
+      const submitBtn = document.getElementById("submitBtn");
+      const progressBox = document.getElementById("progressBox");
+      const progressBar = document.getElementById("progressBar");
+      const statusMsg = document.getElementById("statusMsg");
+
+      submitBtn.disabled = true;
+      progressBox.style.display = "block";
+      progressBar.style.width = "40%";
+      statusMsg.style.color = "#0B2C6E";
+      statusMsg.innerText = "फाइल क्लाउडमा अपलोड हुँदैछ, कृपया पर्खनुहोस्...";
 
       try {
-        const q = query(
-          collection(db, 'uploads'),
-          where('uni', '==', uni),
-          where('faculty', '==', faculty),
-          where('semester', '==', parseInt(sem)),
-          where('subject', '==', subject),
-          orderBy('createdAt', 'desc')
-        );
-        const snap = await getDocs(q);
-        if (snap.empty) {
-          list.innerHTML = `
-            <div class="back-row"><button class="back-btn-sm" onclick="window._browseState.sem='${sem}';renderFolderList()">← Back</button> <span style="font-size:12px;color:#5a6a8a">${uni} › ${faculty} › Sem ${sem} › ${subject}</span></div>
-            ${emptyState('Yo subject ma aba sम्म kei upload bhayeko chaina.<br>Tapai upload garna milchha! 📤')}`;
-          return;
+        // 1. Cloudinary Rest API Upload via FormData
+        const formData = new FormData();
+        formData.append("file", selectedFile);
+        formData.append("upload_preset", UPLOAD_PRESET);
+
+        const cloudRes = await fetch(CLOUDINARY_URL, {
+          method: "POST",
+          body: formData
+        });
+
+        if(!cloudRes.ok) throw new Error("Cloudinary upload failed");
+        
+        const cloudData = await cloudRes.json();
+        const downloadURL = cloudData.secure_url;
+        
+        progressBar.style.width = "80%";
+        statusMsg.innerText = "क्लाउड अपलोड सफल! डेटाबेसमा सेभ हुँदैछ...";
+
+        // 2. Firestore Document Entry
+        await addDoc(collection(db, "uploads"), {
+          university: upUni.value,
+          faculty: upFaculty.value,
+          semester: parseInt(upSemester.value),
+          subject: upSubject.value,
+          title: document.getElementById("fileTitle").value || selectedFile.name,
+          fileName: selectedFile.name,
+          fileUrl: downloadURL,
+          uploadedBy: currentUser.uid,
+          uploaderEmail: currentUser.email,
+          createdAt: new Date().toISOString()
+        });
+
+        progressBar.style.width = "100%";
+        statusMsg.style.color = "#10b981";
+        statusMsg.innerText = "🎉 फाइल सफलतापूर्वक डेटाबेस र क्लाउडमा सुरक्षित भयो!";
+        
+        // Reset Form
+        document.getElementById("uploadForm").reset();
+        dropzoneText.innerText = "यहाँ क्लिक गरेर वा PDF / Image फाइल Drag & Drop गर्नुहोस्";
+        selectedFile = null;
+        upFaculty.disabled = true;
+        upSemester.disabled = true;
+        upSubject.disabled = true;
+
+        setTimeout(() => { progressBox.style.display = "none"; statusMsg.innerText = ""; }, 4000);
+
+      } catch (err) {
+        console.error(err);
+        progressBar.style.width = "0%";
+        statusMsg.style.color = "#ef4444";
+        statusMsg.innerText = "❌ अपलोड असफल भयो! नेटवर्क सेटिङ जाँच्नुहोस्।";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // ── FOLDER-STYLE INTERACTIVE BROWSER SYSTEM ──
+    window.switchTab = function(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+      
+      event.target.classList.add("active");
+      document.getElementById(tabId).classList.add("active");
+      
+      if(tabId === 'browse-tab') {
+        renderBrowser();
+      }
+    }
+
+    async function renderBrowser() {
+      const container = document.getElementById("browserContent");
+      const backBtn = document.getElementById("backBtn");
+      const pathText = document.getElementById("breadcrumbPath");
+      container.innerHTML = "";
+
+      if(currentLevel === "uni") {
+        backBtn.style.display = "none";
+        pathText.innerText = "कागजातहरू ›";
+        ["TU", "PU"].forEach(uni => createFolder(uni, () => { selections.uni = uni; currentLevel = "faculty"; renderBrowser(); }));
+      }
+      else if(currentLevel === "faculty") {
+        backBtn.style.display = "inline-block";
+        pathText.innerText = `कागजातहरू › ${selections.uni} ›`;
+        const faculties = Object.keys(universityData[selections.uni] || {});
+        faculties.forEach(fac => createFolder(fac, () => { selections.faculty = fac; currentLevel = "semester"; renderBrowser(); }));
+      }
+      else if(currentLevel === "semester") {
+        backBtn.style.display = "inline-block";
+        pathText.innerText = `कागजातहरू › ${selections.uni} › ${selections.faculty} ›`;
+        for(let i=1; i<=8; i++) {
+          createFolder(`Semester ${i}`, () => { selections.semester = i; currentLevel = "subject"; renderBrowser(); });
         }
-
-        let html = `<div class="back-row"><button class="back-btn-sm" onclick="window._browseState.sem='${sem}';renderFolderList()">← Back</button> <span style="font-size:12px;color:#5a6a8a">${uni} › ${faculty} › Sem ${sem} › ${subject}</span></div>`;
-        snap.forEach(doc => {
-          const d = doc.data();
-          const icon = d.fileType?.includes('pdf') ? '📕' : d.fileType?.includes('image') ? '🖼️' : '📄';
-          const size = d.fileSize > 1024*1024 ? (d.fileSize/1024/1024).toFixed(1)+' MB' : Math.round(d.fileSize/1024)+' KB';
-          const date = d.createdAt?.toDate?.()?.toLocaleDateString?.('ne-NP') || '—';
-          html += `<div class="folder-item file-item" onclick="window.open('${d.downloadURL}','_blank')">
-            <div class="folder-item-icon">${icon}</div>
-            <div class="file-info" style="flex:1;min-width:0">
-              <div class="file-name">${d.title || d.fileName}</div>
-              <div class="file-size">${size} · ${d.uploaderName} · ${date}</div>
-            </div>
-            <div class="folder-item-meta">⬇️</div>
-          </div>`;
-        });
-        list.innerHTML = html;
-      } catch(e) {
-        list.innerHTML = emptyState('Files load garna sakiyena. Feri try garnus.');
       }
-    };
-
-    function emptyState(msg) {
-      return `<div class="empty-state"><div class="empty-state-icon">📭</div><div class="empty-state-text">${msg}</div></div>`;
-    }
-    function escapeQ(s) { return s.replace(/'/g, "\\'"); }
-
-    function showMsg(type, text) {
-      const el = document.getElementById('upload-msg');
-      el.className = 'msg ' + type;
-      el.textContent = text;
-      el.style.display = 'block';
-    }
-
-    // expose to global
-    window.renderFolderList = renderFolderList;
-  </script>
-
-  <!-- NON-FIREBASE HELPERS -->
-  <script>
-    // ── CASCADING DROPDOWNS ──────────────────
-    function onUniChange() {
-      const uni = document.getElementById('sel-uni').value;
-      const facSel = document.getElementById('sel-faculty');
-      const semSel = document.getElementById('sel-sem');
-      const subSel = document.getElementById('sel-subject');
-
-      facSel.innerHTML = '<option value="">— Faculty छान्नुहोस् —</option>';
-      semSel.innerHTML = '<option value="">— Semester छान्नुहोस् —</option>';
-      subSel.innerHTML = '<option value="">— Subject छान्नुहोस् —</option>';
-      semSel.disabled = true;
-      subSel.disabled = true;
-
-      if (uni && SUBJECTS_DATA[uni]) {
-        Object.keys(SUBJECTS_DATA[uni]).forEach(f => {
-          facSel.innerHTML += `<option value="${f}">${f}</option>`;
-        });
-        facSel.disabled = false;
-      } else {
-        facSel.disabled = true;
+      else if(currentLevel === "subject") {
+        backBtn.style.display = "inline-block";
+        pathText.innerText = `कागजातहरू › ${selections.uni} › ${selections.faculty} › Sem ${selections.semester} ›`;
+        const subjects = universityData[selections.uni]?.[selections.faculty]?.[`semester_${selections.semester}`] || [];
+        subjects.forEach(sub => createFolder(sub, () => { selections.subject = sub; currentLevel = "files"; renderBrowser(); }));
       }
-      updateBreadcrumb();
-    }
+      else if(currentLevel === "files") {
+        backBtn.style.display = "inline-block";
+        pathText.innerText = `कागजातहरू › ${selections.uni} › ${selections.faculty} › Sem ${selections.semester} › ${selections.subject}`;
+        container.innerHTML = "<p style='font-size:13px; color:#64748b; padding:10px;'>फाइलहरू लोड हुँदैछन्...</p>";
+        
+        try {
+          const qObj = query(
+            collection(db, "uploads"),
+            where("university", "==", selections.uni),
+            where("faculty", "==", selections.faculty),
+            where("semester", "==", parseInt(selections.semester)),
+            where("subject", "==", selections.subject)
+          );
+          const snap = await getDocs(qObj);
+          container.innerHTML = "";
 
-    function onFacultyChange() {
-      const uni = document.getElementById('sel-uni').value;
-      const faculty = document.getElementById('sel-faculty').value;
-      const semSel = document.getElementById('sel-sem');
-      const subSel = document.getElementById('sel-subject');
+          if(snap.empty) {
+            container.innerHTML = "<p style='padding:20px; font-size:14px; color:#94a3b8;'>यो फोल्डर खाली छ। कुनै फाइल भेटिएन।</p>";
+            return;
+          }
 
-      semSel.innerHTML = '<option value="">— Semester छान्नुहोस् —</option>';
-      subSel.innerHTML = '<option value="">— Subject छान्नुहोस् —</option>';
-      subSel.disabled = true;
-
-      if (faculty && SUBJECTS_DATA[uni]?.[faculty]) {
-        const sems = Object.keys(SUBJECTS_DATA[uni][faculty]);
-        sems.forEach(s => {
-          semSel.innerHTML += `<option value="${s}">Semester ${s}</option>`;
-        });
-        semSel.disabled = false;
-      } else {
-        semSel.disabled = true;
+          const listBox = document.createElement("div");
+          listBox.className = "file-list-box";
+          snap.forEach(doc => {
+            const data = doc.data();
+            const row = document.createElement("div");
+            row.className = "file-row";
+            row.innerHTML = `
+              <div>
+                <strong style="color:#334155;">${data.title}</strong>
+                <div style="font-size:11px; color:#94a3b8;">${data.fileName}</div>
+              </div>
+              <a href="${data.fileUrl}" target="_blank" class="btn-download">Download 📥</a>
+            `;
+            listBox.appendChild(row);
+          });
+          container.appendChild(listBox);
+        } catch(e) {
+          console.error(e);
+          container.innerHTML = "<p style='color:red; padding:10px;'>फाइल लोड गर्दा त्रुटि भयो।</p>";
+        }
       }
-      updateBreadcrumb();
     }
 
-    function onSemChange() {
-      const uni = document.getElementById('sel-uni').value;
-      const faculty = document.getElementById('sel-faculty').value;
-      const sem = parseInt(document.getElementById('sel-sem').value);
-      const subSel = document.getElementById('sel-subject');
-
-      subSel.innerHTML = '<option value="">— Subject छान्नुहोस् —</option>';
-
-      const subjects = SUBJECTS_DATA[uni]?.[faculty]?.[sem];
-      if (subjects && subjects.length) {
-        subjects.forEach(s => {
-          subSel.innerHTML += `<option value="${s}">${s}</option>`;
-        });
-        subSel.disabled = false;
-      } else {
-        subSel.disabled = true;
+    function createFolder(name, onClickEvent) {
+      const grid = document.getElementById("browserContent").className === "folder-grid" ? 
+                   document.getElementById("browserContent") : document.createElement("div");
+      if(grid.className !== "folder-grid") {
+        grid.className = "folder-grid";
+        document.getElementById("browserContent").appendChild(grid);
       }
-      updateBreadcrumb();
+      const folder = document.createElement("div");
+      folder.className = "folder-item";
+      folder.innerHTML = `
+        <div class="folder-icon">📁</div>
+        <div class="folder-name">${name}</div>
+      `;
+      folder.onclick = onClickEvent;
+      grid.appendChild(folder);
     }
 
-    function updateBreadcrumb() {
-      const uni = document.getElementById('sel-uni').value || 'University';
-      const faculty = document.getElementById('sel-faculty').value || 'Faculty';
-      const sem = document.getElementById('sel-sem').value;
-      const subject = document.getElementById('sel-subject').value || 'Subject';
-      document.getElementById('bc-uni').textContent = uni;
-      document.getElementById('bc-faculty').textContent = faculty;
-      document.getElementById('bc-sem').textContent = sem ? 'Semester ' + sem : 'Semester';
-      document.getElementById('bc-subject').textContent = subject;
-    }
-
-    document.getElementById('sel-subject').addEventListener('change', updateBreadcrumb);
-
-    // ── FILE SELECTION ───────────────────────
-    window.selectedFile = null;
-
-    function onFileSelect(e) {
-      const file = e.target.files[0];
-      if (file) setFile(file);
-    }
-
-    function setFile(file) {
-      window.selectedFile = file;
-      const icons = { pdf: '📕', doc: '📝', docx: '📝', jpg: '🖼️', jpeg: '🖼️', png: '🖼️' };
-      const ext = file.name.split('.').pop().toLowerCase();
-      document.getElementById('preview-icon').textContent = icons[ext] || '📄';
-      document.getElementById('preview-name').textContent = file.name;
-      const sz = file.size > 1024*1024 ? (file.size/1024/1024).toFixed(1)+' MB' : Math.round(file.size/1024)+' KB';
-      document.getElementById('preview-size').textContent = sz + ' · ' + ext.toUpperCase();
-      document.getElementById('file-preview').classList.add('show');
-      document.getElementById('drop-zone').style.display = 'none';
-    }
-
-    window.removeFile = () => {
-      window.selectedFile = null;
-      document.getElementById('file-input').value = '';
-      document.getElementById('file-preview').classList.remove('show');
-      document.getElementById('drop-zone').style.display = 'block';
-      document.getElementById('progress-wrap').classList.remove('show');
-      document.getElementById('progress-bar').style.width = '0%';
-    };
-
-    // Drag & drop
-    window.onDragOver = (e) => { e.preventDefault(); document.getElementById('drop-zone').classList.add('drag-over'); };
-    window.onDragLeave = () => { document.getElementById('drop-zone').classList.remove('drag-over'); };
-    window.onDrop = (e) => {
-      e.preventDefault();
-      document.getElementById('drop-zone').classList.remove('drag-over');
-      const file = e.dataTransfer.files[0];
-      if (file) setFile(file);
-    };
-
-    // ── TABS ────────────────────────────────
-    window.switchTab = (id, btn) => {
-      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-    };
-
-    // ── DARK MODE ───────────────────────────
-    function toggleDark() {
-      document.body.classList.toggle('dark');
-      document.querySelector('.dark-toggle').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    window.goBack = function() {
+      if(currentLevel === "files") currentLevel = "subject";
+      else if(currentLevel === "subject") currentLevel = "semester";
+      else if(currentLevel === "semester") currentLevel = "faculty";
+      else if(currentLevel === "faculty") currentLevel = "uni";
+      renderBrowser();
     }
   </script>
-
 </body>
 </html>
