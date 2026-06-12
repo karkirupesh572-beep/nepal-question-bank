@@ -6,24 +6,12 @@
   <title>Nepal University Question Bank</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* ── OVERLAP & Z-INDEX FIXES ── */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 9999 !important; /* यसले मेनुलाई सधैं सबैभन्दा माथि राख्छ र क्लिक ब्लक हुन दिँदैन */
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
+    /* ── FIXES FOR NAV OVERLAP & FIXED HEADER ── */
     body {
-      padding-top: 70px; /* fixed navbar ले गर्दा content नछेकियोस् भनेर padding थपिएको */
+      padding-top: 75px; /* Navbar fixed भएकोले Content तल सार्न */
     }
-    .hero {
-      position: relative;
-      z-index: 10;
-    }
-    /* बायाँ किनारामा देखिने नचाहिने फ्याँकिएका अक्षरहरूलाई हटाउन/हाइड गर्न */
-    .sidebar, #sidebar, .left-menu {
+    /* बायाँ किनारामा फुटेर आएका पुराना Sidebar का अक्षरहरू हटाउन */
+    .sidebar, #sidebar, .left-menu, [class*="sidebar"] {
       display: none !important;
     }
   </style>
@@ -196,7 +184,7 @@
     import { auth } from "./database.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-    // Search Functions
+    // Search Box Filter
     const searchInput = document.querySelector('.search-box input');
     const searchBtn = document.getElementById('search-btn-trigger');
     const cards = document.querySelectorAll('.card');
@@ -211,9 +199,8 @@
 
     if(searchInput) searchInput.addEventListener('input', filterCards);
     if(searchBtn) searchBtn.addEventListener('click', filterCards);
-    if(searchInput) searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') filterCards(); });
 
-    // University Filter
+    // University Button Switcher
     window.filterUniversity = (uni, btn) => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -223,7 +210,7 @@
       });
     };
 
-    // Dark Mode Theme Preference
+    // Theme Management (Dark/Light)
     const isDark = localStorage.getItem('dark-mode') === 'enabled';
     if (isDark) {
       document.body.classList.add('dark');
@@ -237,11 +224,9 @@
       const dBtn = document.getElementById('dark-btn');
       if(dBtn) dBtn.textContent = isDarkNow ? '☀️' : '🌙';
     };
-    
-    const darkBtnElement = document.getElementById('dark-btn');
-    if(darkBtnElement) darkBtnElement.addEventListener('click', window.toggleDark);
+    document.getElementById('dark-btn').addEventListener('click', window.toggleDark);
 
-    // Hamburger Mobile Menu Toggle
+    // Hamburger Menu Logic
     const menuBtn = document.getElementById('menu-btn');
     const navLinks = document.getElementById('nav-links');
     if(menuBtn && navLinks) {
@@ -251,13 +236,13 @@
       });
     }
 
-    // Auth State Observer for Real-time Toggle
+    // Auth Controller
     onAuthStateChanged(auth, (user) => {
       const authLink = document.getElementById('auth-link');
       if (authLink) {
         if (user) {
           authLink.textContent = "Dashboard";
-          authLink.href = "dashboard.html"; // सिधै ड्यासबोर्डमा पठाउन
+          authLink.href = "dashboard.html";
         } else {
           authLink.textContent = "Login";
           authLink.href = "login.html";
@@ -265,6 +250,5 @@
       }
     });
   </script>
-
 </body>
 </html>
